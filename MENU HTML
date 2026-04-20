@@ -1,0 +1,615 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>AIMBOT MENU</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@500;700&display=swap');
+
+:root {
+  --g: #00ff88;
+  --r: #ff2244;
+  --y: #ffcc00;
+  --c: #00cfff;
+  --dark: #070e14;
+  --panel: rgba(6,14,22,0.97);
+  --border: #1a3040;
+  --glow: 0 0 14px #00ff8855;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: #0a1520;
+  font-family: 'Share Tech Mono', monospace;
+  display: flex; align-items: center; justify-content: center;
+  min-height: 100vh;
+  background-image: radial-gradient(ellipse at 50% 50%, #0d1f2e 0%, #050d14 100%);
+}
+
+/* ── DRAG HANDLE ── */
+.menu-wrap {
+  position: relative;
+  user-select: none;
+}
+
+/* ── MENU CONTAINER ── */
+.menu {
+  width: 300px;
+  background: var(--panel);
+  border: 1px solid #1e3848;
+  box-shadow: 0 0 40px #000a, 0 0 0 1px #00ff8808, inset 0 1px 0 #ffffff08;
+  overflow: hidden;
+}
+
+/* ── TITLE BAR ── */
+.titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: linear-gradient(90deg, #00ff8812, transparent);
+  border-bottom: 1px solid #1a3040;
+  cursor: grab;
+}
+.titlebar:active { cursor: grabbing; }
+
+.titlebar-left { display: flex; align-items: center; gap: 8px; }
+.menu-icon {
+  width: 18px; height: 18px;
+  border: 1px solid var(--g);
+  display: grid; place-items: center;
+  font-size: 9px; color: var(--g);
+}
+
+.menu-title {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 4px;
+  color: var(--g);
+  text-shadow: var(--glow);
+}
+
+.menu-ver { font-size: 0.55rem; color: #335544; letter-spacing: 2px; }
+
+.btn-close {
+  width: 18px; height: 18px;
+  border: 1px solid #ff224455;
+  background: transparent;
+  color: #ff224488;
+  cursor: pointer;
+  font-size: 10px;
+  display: grid; place-items: center;
+  transition: all 0.15s;
+}
+.btn-close:hover { background: var(--r); color: #fff; border-color: var(--r); }
+
+/* ── TABS ── */
+.tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+}
+.tab {
+  flex: 1;
+  padding: 7px 0;
+  font-size: 0.6rem;
+  letter-spacing: 2px;
+  color: #335544;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s;
+  border-bottom: 2px solid transparent;
+}
+.tab:hover { color: var(--g); }
+.tab.active { color: var(--g); border-bottom-color: var(--g); background: #00ff8808; }
+
+/* ── TAB CONTENT ── */
+.tab-content { display: none; padding: 14px; }
+.tab-content.active { display: block; }
+
+/* ── SECTION ── */
+.section-label {
+  font-size: 0.55rem;
+  letter-spacing: 3px;
+  color: #335544;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ── BIG TOGGLE (Aimbot ON/OFF) ── */
+.big-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #0a1a28;
+  border: 1px solid var(--border);
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.big-toggle:hover { border-color: var(--g); }
+.big-toggle.on { border-color: var(--g); background: #00ff8810; box-shadow: var(--glow); }
+
+.big-toggle-label {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 4px;
+  color: #335544;
+  transition: color 0.15s;
+}
+.big-toggle.on .big-toggle-label { color: var(--g); }
+
+.pill {
+  width: 38px; height: 20px;
+  border-radius: 10px;
+  background: #1a3040;
+  border: 1px solid #2a4050;
+  position: relative;
+  transition: all 0.2s;
+}
+.pill::after {
+  content: '';
+  position: absolute;
+  top: 3px; left: 3px;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: #335544;
+  transition: all 0.2s;
+}
+.big-toggle.on .pill { background: #003322; border-color: var(--g); }
+.big-toggle.on .pill::after { left: 21px; background: var(--g); box-shadow: 0 0 6px var(--g); }
+
+/* ── SLIDER ROW ── */
+.s-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  gap: 8px;
+}
+.s-row label { font-size: 0.65rem; color: #7799aa; letter-spacing: 1px; flex: 1; }
+.s-row input[type=range] {
+  -webkit-appearance: none;
+  width: 90px; height: 2px;
+  background: #1a3040; outline: none;
+}
+.s-row input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 10px; height: 10px;
+  background: var(--g); box-shadow: 0 0 5px var(--g);
+  cursor: pointer;
+}
+.s-val { font-size: 0.65rem; color: var(--g); min-width: 28px; text-align: right; }
+
+/* ── FEATURE TOGGLE ROW ── */
+.f-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 10px;
+  margin-bottom: 6px;
+  border: 1px solid var(--border);
+  background: #0a1a28;
+  cursor: pointer;
+  transition: all 0.12s;
+}
+.f-row:hover { border-color: #336655; }
+.f-row.on { border-color: var(--g); background: #00ff8808; }
+
+.f-label { font-size: 0.65rem; letter-spacing: 1px; color: #7799aa; }
+.f-row.on .f-label { color: var(--g); }
+
+.f-badge {
+  font-size: 0.55rem;
+  letter-spacing: 2px;
+  padding: 2px 7px;
+  border: 1px solid #335544;
+  color: #335544;
+  transition: all 0.12s;
+}
+.f-row.on .f-badge { border-color: var(--g); color: var(--g); }
+
+/* ── LOG ── */
+.log-box {
+  background: #020810;
+  border: 1px solid #0d2030;
+  padding: 8px 10px;
+  font-size: 0.6rem;
+  line-height: 1.85;
+  height: 100px;
+  overflow-y: auto;
+  color: #335544;
+  margin-bottom: 10px;
+}
+.log-box .l-ok  { color: var(--g); }
+.log-box .l-warn { color: var(--y); }
+.log-box .l-info { color: var(--c); }
+
+/* ── STATUS FOOTER ── */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 14px;
+  border-top: 1px solid var(--border);
+  background: #030a10;
+}
+.footer-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #335544;
+  margin-right: 6px;
+  display: inline-block;
+}
+.footer-dot.on { background: var(--g); box-shadow: 0 0 6px var(--g); animation: fp 1.2s infinite; }
+@keyframes fp { 0%,100%{opacity:1} 50%{opacity:.4} }
+.footer-txt { font-size: 0.58rem; letter-spacing: 1px; color: #335544; }
+.footer-txt.on { color: var(--g); }
+
+.stat-mini { font-size: 0.58rem; color: #335544; letter-spacing: 1px; }
+.stat-mini span { color: var(--c); }
+
+/* ── DEV PANEL ── */
+.dev-btn {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 2px;
+  padding: 6px 0;
+  width: 100%;
+  border: 1px solid var(--y);
+  background: transparent;
+  color: var(--y);
+  cursor: pointer;
+  margin-bottom: 7px;
+  transition: all 0.15s;
+  text-transform: uppercase;
+}
+.dev-btn:hover { background: var(--y); color: #000; }
+.dev-btn.danger { border-color: var(--r); color: var(--r); }
+.dev-btn.danger:hover { background: var(--r); color: #fff; }
+
+.dev-input {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.7rem;
+  background: #020810;
+  border: 1px solid #332a00;
+  color: var(--y);
+  padding: 6px 10px;
+  width: 100%;
+  outline: none;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.badge-tester {
+  display: inline-block;
+  font-size: 0.55rem;
+  letter-spacing: 2px;
+  padding: 2px 8px;
+  border: 1px solid var(--y);
+  color: var(--y);
+  margin-bottom: 10px;
+}
+</style>
+</head>
+<body>
+
+<div class="menu-wrap" id="menuWrap">
+<div class="menu" id="menu">
+
+  <!-- TITLE BAR -->
+  <div class="titlebar" id="dragBar">
+    <div class="titlebar-left">
+      <div class="menu-icon">⊕</div>
+      <div>
+        <div class="menu-title">AIMBOT</div>
+        <div class="menu-ver">MENU v1.0 · FOR DEV USE</div>
+      </div>
+    </div>
+    <button class="btn-close" onclick="closeMenu()">✕</button>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('aim')">AIM</button>
+    <button class="tab" onclick="switchTab('vis')">VISUAL</button>
+    <button class="tab" onclick="switchTab('dev')">DEV</button>
+    <button class="tab" onclick="switchTab('log')">LOG</button>
+  </div>
+
+  <!-- TAB: AIM -->
+  <div class="tab-content active" id="tab-aim">
+    <div class="big-toggle" id="bigToggle" onclick="toggleMain()">
+      <span class="big-toggle-label">AIMBOT</span>
+      <div class="pill"></div>
+    </div>
+
+    <div class="section-label">PARÁMETROS</div>
+
+    <div class="s-row">
+      <label>RADIO</label>
+      <input type="range" id="sRadius" min="50" max="300" value="150" oninput="updSlider(this,'vRadius')">
+      <span class="s-val" id="vRadius">150</span>
+    </div>
+    <div class="s-row">
+      <label>SNAP SPEED</label>
+      <input type="range" id="sSpeed" min="1" max="20" value="8" oninput="updSlider(this,'vSpeed')">
+      <span class="s-val" id="vSpeed">8</span>
+    </div>
+    <div class="s-row">
+      <label>SUAVIZADO</label>
+      <input type="range" id="sSmooth" min="1" max="10" value="5" oninput="updSlider(this,'vSmooth')">
+      <span class="s-val" id="vSmooth">5</span>
+    </div>
+
+    <div class="section-label" style="margin-top:12px;">OPCIONES</div>
+
+    <div class="f-row" id="fPred" onclick="toggleFeature('fPred','predict')">
+      <span class="f-label">PREDICCIÓN MOVIMIENTO</span>
+      <span class="f-badge">OFF</span>
+    </div>
+    <div class="f-row" id="fSilent" onclick="toggleFeature('fSilent','silent')">
+      <span class="f-label">SILENT AIM</span>
+      <span class="f-badge">OFF</span>
+    </div>
+    <div class="f-row" id="fNearest" onclick="toggleFeature('fNearest','nearest')" class="f-row on">
+      <span class="f-label">ENEMIGO MÁS CERCANO</span>
+      <span class="f-badge">ON</span>
+    </div>
+  </div>
+
+  <!-- TAB: VISUAL -->
+  <div class="tab-content" id="tab-vis">
+    <div class="section-label">OVERLAY</div>
+
+    <div class="f-row on" id="fFov" onclick="toggleFeature('fFov','fov')">
+      <span class="f-label">CÍRCULO FOV</span>
+      <span class="f-badge">ON</span>
+    </div>
+    <div class="f-row" id="fHitbox" onclick="toggleFeature('fHitbox','hitbox')">
+      <span class="f-label">VER HITBOXES</span>
+      <span class="f-badge">OFF</span>
+    </div>
+    <div class="f-row" id="fLine" onclick="toggleFeature('fLine','line')">
+      <span class="f-label">LÍNEA AL OBJETIVO</span>
+      <span class="f-badge">OFF</span>
+    </div>
+    <div class="f-row on" id="fCross" onclick="toggleFeature('fCross','cross')">
+      <span class="f-label">CROSSHAIR</span>
+      <span class="f-badge">ON</span>
+    </div>
+
+    <div class="section-label" style="margin-top:12px;">COLOR FOV</div>
+    <div class="s-row">
+      <label>OPACIDAD</label>
+      <input type="range" id="sFovOp" min="5" max="80" value="20" oninput="updSlider(this,'vFovOp')">
+      <span class="s-val" id="vFovOp">20</span>
+    </div>
+  </div>
+
+  <!-- TAB: DEV -->
+  <div class="tab-content" id="tab-dev">
+    <div id="devLock">
+      <div class="section-label">ACCESO DEV</div>
+      <input class="dev-input" type="password" id="devKey" placeholder="CLAVE DEV...">
+      <button class="dev-btn" onclick="devLogin()">VERIFICAR ACCESO</button>
+      <div id="devErr" style="color:var(--r);font-size:0.6rem;display:none;letter-spacing:1px;">⚠ CLAVE INCORRECTA</div>
+    </div>
+    <div id="devTools" style="display:none">
+      <span class="badge-tester">● TESTER ACTIVO</span>
+      <div class="section-label">SANDBOX TOOLS</div>
+      <button class="dev-btn" onclick="devAction('spawn')">+ SPAWN 5 ENEMIGOS</button>
+      <button class="dev-btn" onclick="devAction('god')">GODMODE TOGGLE</button>
+      <button class="dev-btn" onclick="devAction('reset')">RESET POSICIONES</button>
+      <button class="dev-btn danger" onclick="devLogout()">CERRAR SESIÓN DEV</button>
+      <div class="section-label" style="margin-top:8px;">INFO SANDBOX</div>
+      <div style="font-size:0.6rem;color:#446655;line-height:1.9;">
+        <div>› Métricas: <span style="color:var(--y)">NO CUENTAN</span></div>
+        <div>› Modo: <span style="color:var(--y)">SANDBOX</span></div>
+        <div>› Cuenta: <span style="color:var(--y)" id="devAcct">tester_01</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: LOG -->
+  <div class="tab-content" id="tab-log">
+    <div class="section-label">EVENTOS</div>
+    <div class="log-box" id="logBox">
+      <div class="l-info">› sistema iniciado</div>
+    </div>
+    <button class="dev-btn" style="border-color:#335544;color:#335544;" onclick="clearLog()">LIMPIAR LOG</button>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div style="display:flex;align-items:center;">
+      <span class="footer-dot" id="footDot"></span>
+      <span class="footer-txt" id="footTxt">INACTIVO</span>
+    </div>
+    <div class="stat-mini">
+      LOCKED: <span id="fLock">—</span> &nbsp;
+      FPS: <span id="fFps">—</span>
+    </div>
+  </div>
+
+</div><!-- /menu -->
+</div><!-- /menu-wrap -->
+
+<!-- RE-OPEN BUTTON (cuando está cerrado) -->
+<button id="reopenBtn" onclick="openMenu()" style="
+  display:none; position:fixed; top:16px; left:16px;
+  font-family:'Share Tech Mono',monospace; font-size:0.65rem; letter-spacing:2px;
+  padding:7px 14px; border:1px solid var(--g); background:#070e14;
+  color:var(--g); cursor:pointer; box-shadow:var(--glow);
+">⊕ AIMBOT MENU</button>
+
+<script>
+// ── STATE ──────────────────────────────────────────────────
+const state = {
+  enabled: false,
+  predict: false, silent: false, nearest: true,
+  fov: true, hitbox: false, line: false, cross: true,
+  godmode: false,
+  radius: 150, speed: 8, smoothing: 5, fovOpacity: 20,
+};
+
+// ── AIMBOT CLASS ───────────────────────────────────────────
+class Aimbot {
+  constructor() { this._ax = 0; this._ay = 0; }
+  update(pos, enemies) {
+    if (!state.enabled) return { locked: false };
+    const alive = enemies.filter(e => e.alive !== false);
+    if (!alive.length) return { locked: false };
+    let nearest = null, nd = Infinity;
+    for (const e of alive) {
+      const tx = state.predict ? e.x + (e.vx||0)*state.smoothing : e.x;
+      const ty = state.predict ? e.y + (e.vy||0)*state.smoothing : e.y;
+      const d = Math.hypot(tx - pos.x, ty - pos.y);
+      if (d < state.radius && d < nd) { nd = d; nearest = {...e, tx, ty}; }
+    }
+    if (!nearest) return { locked: false };
+    const t = 1 / state.smoothing;
+    this._ax += (nearest.tx - this._ax) * t;
+    this._ay += (nearest.ty - this._ay) * t;
+    return { locked: true, ax: this._ax, ay: this._ay, dist: nd, target: nearest };
+  }
+}
+
+const aimbot = new Aimbot();
+
+// ── UI FUNCTIONS ───────────────────────────────────────────
+function switchTab(id) {
+  document.querySelectorAll('.tab').forEach((t,i) => t.classList.toggle('active', ['aim','vis','dev','log'][i]===id));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+}
+
+function toggleMain() {
+  state.enabled = !state.enabled;
+  document.getElementById('bigToggle').classList.toggle('on', state.enabled);
+  const dot = document.getElementById('footDot');
+  const txt = document.getElementById('footTxt');
+  dot.classList.toggle('on', state.enabled);
+  txt.textContent = state.enabled ? 'ACTIVO' : 'INACTIVO';
+  txt.className = 'footer-txt' + (state.enabled ? ' on' : '');
+  addLog(state.enabled ? 'aimbot ACTIVADO' : 'aimbot DESACTIVADO', state.enabled ? 'ok' : 'warn');
+}
+
+function toggleFeature(rowId, key) {
+  state[key] = !state[key];
+  const row = document.getElementById(rowId);
+  row.classList.toggle('on', state[key]);
+  row.querySelector('.f-badge').textContent = state[key] ? 'ON' : 'OFF';
+  addLog(`${key} → ${state[key] ? 'ON' : 'OFF'}`, 'info');
+}
+
+function updSlider(el, valId) {
+  document.getElementById(valId).textContent = el.value;
+  const map = { sRadius:'radius', sSpeed:'speed', sSmooth:'smoothing', sFovOp:'fovOpacity' };
+  if (map[el.id]) state[map[el.id]] = +el.value;
+}
+
+function closeMenu() {
+  document.getElementById('menu').style.display = 'none';
+  document.getElementById('reopenBtn').style.display = 'block';
+  addLog('menú cerrado', 'info');
+}
+function openMenu() {
+  document.getElementById('menu').style.display = 'block';
+  document.getElementById('reopenBtn').style.display = 'none';
+}
+
+// ── DEV PANEL ─────────────────────────────────────────────
+const DEV_KEY = 'dev1234';
+let devActive = false;
+
+function devLogin() {
+  const v = document.getElementById('devKey').value;
+  if (v === DEV_KEY) {
+    devActive = true;
+    document.getElementById('devLock').style.display = 'none';
+    document.getElementById('devTools').style.display = 'block';
+    document.getElementById('devErr').style.display = 'none';
+    addLog('sesión dev iniciada · sandbox activo', 'warn');
+  } else {
+    document.getElementById('devErr').style.display = 'block';
+    document.getElementById('devKey').value = '';
+  }
+}
+function devLogout() {
+  devActive = false;
+  document.getElementById('devTools').style.display = 'none';
+  document.getElementById('devLock').style.display = 'block';
+  addLog('sesión dev cerrada', 'warn');
+}
+function devAction(action) {
+  if (!devActive) return;
+  if (action === 'spawn') { spawnExtra(5); addLog('+5 enemigos spawneados', 'ok'); }
+  if (action === 'god')   { state.godmode = !state.godmode; addLog(`godmode → ${state.godmode?'ON':'OFF'}`, 'warn'); }
+  if (action === 'reset') { resetEnemies(); addLog('posiciones reseteadas', 'ok'); }
+}
+
+// ── LOG ───────────────────────────────────────────────────
+function addLog(msg, type='info') {
+  const box = document.getElementById('logBox');
+  const d = document.createElement('div');
+  d.className = 'l-' + type;
+  const t = new Date().toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  d.textContent = `[${t}] › ${msg}`;
+  box.appendChild(d);
+  box.scrollTop = box.scrollHeight;
+}
+function clearLog() {
+  document.getElementById('logBox').innerHTML = '<div class="l-info">› log limpiado</div>';
+}
+
+// ── DRAG ──────────────────────────────────────────────────
+const wrap = document.getElementById('menuWrap');
+const bar  = document.getElementById('dragBar');
+let dragging = false, ox = 0, oy = 0;
+
+bar.addEventListener('mousedown', e => {
+  dragging = true;
+  const r = wrap.getBoundingClientRect();
+  ox = e.clientX - r.left; oy = e.clientY - r.top;
+  wrap.style.position = 'fixed';
+});
+document.addEventListener('mousemove', e => {
+  if (!dragging) return;
+  wrap.style.left = (e.clientX - ox) + 'px';
+  wrap.style.top  = (e.clientY - oy) + 'px';
+});
+document.addEventListener('mouseup', () => dragging = false);
+
+// ── FPS COUNTER ───────────────────────────────────────────
+let frames = 0, fpsVal = 0, fpsT = 0, lastT = 0;
+function fpsLoop(ts) {
+  frames++; fpsT += ts - lastT; lastT = ts;
+  if (fpsT > 600) { fpsVal = Math.round(frames*1000/fpsT); frames=0; fpsT=0; }
+  document.getElementById('fFps').textContent = fpsVal || '—';
+  requestAnimationFrame(fpsLoop);
+}
+requestAnimationFrame(fpsLoop);
+
+// ── STUBS para integración externa ────────────────────────
+function spawnExtra(n) { /* conectar a tu game: game.spawnEnemies(n) */ }
+function resetEnemies() { /* conectar a tu game: game.resetEnemies() */ }
+
+// Exportar state y aimbot para tu juego
+window.AimbotMenu = { state, aimbot, addLog };
+</script>
+</body>
+</html>
